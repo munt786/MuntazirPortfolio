@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&family=Sora:wght@300;450;500;650;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  body {
+    @apply antialiased overflow-x-hidden bg-light-bg text-slate-800 dark:bg-dark-bg dark:text-slate-200;
+    font-family: 'Inter', 'Poppins', sans-serif;
+  }
+
+  /* Custom styled scrollbars matching our tech palette */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-slate-100 dark:bg-[#060b13];
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-slate-300 dark:bg-slate-800 hover:bg-primary-500 dark:hover:bg-primary-600 transition-colors duration-300;
+  }
+
+  /* Custom text selections */
+  ::selection {
+    @apply bg-primary-500/30 text-slate-900 dark:text-white;
+  }
+}
+
+@layer components {
+  /* Reusable glassmorphic cards */
+  .glass-card {
+    @apply bg-white/70 dark:bg-dark-card backdrop-blur-md border border-light-border dark:border-dark-border shadow-xl;
+  }
+
+  /* Gradient borders for custom highlights */
+  .gradient-border {
+    position: relative;
+  }
+  
+  .gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(to right, #6366f1, #22d3ee);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+/* Fix CSS perspectives for standard browsers */
+.perspective-1000 {
+  perspective: 1000px;
+}
